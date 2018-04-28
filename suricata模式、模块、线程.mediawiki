@@ -34,6 +34,6 @@ RumMode *mode = &(runmodes[RUNMODE_PCAP_DEV].runmodes[runmodes[RUNMODE_PCAP_DEV]
  - 在`RunModeDispatch()`是在加载配置文件之后，确定了运行模式后，就可以获取到对应的`mode`,函数中通过`mode->RunModeFunc();`来运行相应模式的函数
  - 模块注册是按照顺序来的，挂载在线程管理结构的`tm_slots`链表中，以`pcap`为例，模块顺序是`ReceivePcap,DecodePcap,FlowWorker,RespondReject`,流管理模块是单独的模块用来管理所有线程，在`RunModeDispatch()`函数最后进行注册。
 - 线程
-suricata支持多线程，多线程的工作模式和suricata的autofp，single，worker模式有关，其中autofp是最为高效且复杂的，这里介绍一下worker模式下的工作。
-多个核对应多个网卡进行抓包，核和网卡是一一对应，数据包会被放在一个共享内存中，多个线程去这块内存中获取数据包进行处理，worker模式下，取到数据包后会走完所有的处理流程。
-每个处理线程中都注册了所有模块的处理函数，在模块介绍中有说明。
+ - suricata支持多线程，多线程的工作模式和suricata的autofp，single，worker模式有关，其中autofp是最为高效且复杂的，这里介绍一下worker模式下的工作。
+ - 多个核对应多个网卡进行抓包，核和网卡是一一对应，数据包会被放在一个共享内存中，多个线程去这块内存中获取数据包进行处理，worker模式下，取到数据包后会走完所有的处理流程。
+ - 每个处理线程中都注册了所有模块的处理函数，在模块介绍中有说明。
