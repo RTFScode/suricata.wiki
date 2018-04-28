@@ -1,4 +1,4 @@
-## 完全解读suricata流初始化，let's fuck it now~
+## 完全解读suricata流初始化
 - 源文件：
 flow.c
 - 入口函数：
