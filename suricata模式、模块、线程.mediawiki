@@ -1,8 +1,4 @@
 ## `suricata`模块化处理
-
-首先用一张图来简单说明模块化处理的流程
-![suricata模块化](leanote://file/getImage?fileId=5ae087b2b5bc5b1ac800001b)
-
 - 模式
 ```
 //通过下标标记抓包驱动的运行模式
